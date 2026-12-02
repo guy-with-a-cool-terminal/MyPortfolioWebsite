@@ -1,3 +1,5 @@
 node_modules
 .env
 .env.local
+# Private Wrapped data: only the encrypted copies in data/wrapped/sealed/ are committed
+data/wrapped/*.json

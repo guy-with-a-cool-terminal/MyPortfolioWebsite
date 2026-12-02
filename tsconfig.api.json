@@ -1,0 +1,14 @@
+{
+  // Type-checks the Vercel Functions (api/) and their helpers (server/). Not used by Vite.
+  //   npx tsc -p tsconfig.api.json
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["api", "server"]
+}

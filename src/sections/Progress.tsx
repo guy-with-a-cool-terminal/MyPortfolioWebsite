@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BarChart, Bar, Cell, LabelList, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, LineChart, Line } from 'recharts';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { fetchAllTasks, NotionTask } from '../utils/notionClient';
 import { fetchProgressStats } from '../utils/chatClient';
 import { computeProgressData, TimeFilter, ProgressData } from '../lib/computeProgressStats';
@@ -128,9 +129,9 @@ const Progress: React.FC = () => {
   const [loading, setLoading] = useState(true); // true only until the first successful load
   const [refreshing, setRefreshing] = useState(false); // true on subsequent filter changes
   const [error, setError] = useState<string | null>(null);
-  // Set only in 'local' mode (see progressDataSource.ts) — notion-proxy has no
-  // pagination handling, so if Notion's response ever spans more than one page
-  // this surfaces that instead of just showing wrong numbers silently.
+  // Set only in 'local' mode (see progressDataSource.ts). api/progress/tasks.ts
+  // paginates, so this should stay false; it's a safety net that surfaces a partial
+  // list instead of showing wrong numbers silently.
   const [truncated, setTruncated] = useState(false);
   // A ref, not state: reading it doesn't need to re-trigger the effect below (state
   // would, since flipping it there would refire the effect right after every load and
@@ -143,7 +144,7 @@ const Progress: React.FC = () => {
   // 'worker' mode still needs the raw per-task list for the click-a-heatmap-day
   // detail view even though it doesn't need it for stats. 'local' mode already
   // fetches the same list below (to compute stats from), so fetching it again
-  // here would just be a second redundant call to notion-proxy.
+  // here would just be a second redundant call to api/progress/tasks.
   useEffect(() => {
     if (STATS_SOURCE === 'worker') {
       fetchAllTasks().then(({ tasks }) => setTasks(tasks));
@@ -236,7 +237,14 @@ const Progress: React.FC = () => {
             <h1 className="text-3xl font-semibold tracking-tight xl:text-4xl">Progress</h1>
             <p className="mt-2 text-base text-muted-foreground">Connected to Notion, bridging planning and execution.</p>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            {/* Wrapped is password-protected; the link is safe to show here. */}
+            <Link
+              to="/wrapped"
+              className="inline-flex items-center gap-2 rounded-full border border-primary/60 px-4 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              <Sparkles className="h-4 w-4" /> View Wrapped
+            </Link>
             {refreshing && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
             <div className="flex items-center gap-6">
               {TIME_FILTERS.map((f) => (

@@ -12,6 +12,15 @@ import About from "./sections/About";
 import Contact from "./sections/Contact";
 import Progress from "./sections/Progress";
 import Chat from "./sections/Chat";
+import OwnerGate from "./components/OwnerGate";
+
+// Loaded only when someone opens /wrapped, so the portfolio's main bundle stays the same size.
+const Wrapped = React.lazy(() => import("./sections/wrapped/Wrapped"));
+const WrappedRoute = () => (
+  <React.Suspense fallback={<div className="min-h-screen bg-background" />}>
+    <Wrapped />
+  </React.Suspense>
+);
 
 
 const MainLayout = () => (
@@ -33,8 +42,10 @@ const App = () => (
   <BrowserRouter>
     <Routes>
       <Route path="/" element={<MainLayout />} />
-      <Route path="/progress" element={<Progress />} />
+      <Route path="/progress" element={<OwnerGate title="Progress"><Progress /></OwnerGate>} />
       <Route path="/chat" element={<Chat />} />
+      <Route path="/wrapped" element={<WrappedRoute />} />
+      <Route path="/wrapped/:year" element={<WrappedRoute />} />
     </Routes>
   </BrowserRouter>
 );

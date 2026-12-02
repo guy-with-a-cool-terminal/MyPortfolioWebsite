@@ -7,12 +7,9 @@
 //           endpoint (src/utils/chatClient.ts) — the canonical implementation,
 //           paginates properly, shared with the /chat planning assistant.
 // 'local':  compute stats in the browser (src/lib/computeProgressStats.ts) from
-//           notion-proxy's raw task list — the fallback used while notion-chat
-//           isn't deployed. notion-proxy has no pagination handling, so IF Notion
-//           ever returns a second page this mode would under-count (checked
-//           directly against the live worker on 2026-08-31 and it did not
-//           truncate at the time of writing); Progress.tsx surfaces that via
-//           FetchTasksResult.truncated rather than showing wrong numbers silently.
+//           the raw task list served by api/progress/tasks.ts (owner login,
+//           paginated) — the default, and the only mode that stays private:
+//           notion-chat's /stats is public, so 'worker' would expose the stats.
 export type StatsSource = 'worker' | 'local';
 
 const VALID: StatsSource[] = ['worker', 'local'];
